@@ -189,18 +189,18 @@ flowchart TD
 
 ```
 library-hackathon/
-├── .env                              # Environment configuration (ports, embedding model, flags)
+├── .env.example                      # Environment variable template (copy to .env locally)
 ├── .gitignore                         # Git ignore rules
 ├── demo_verification.py              # End-to-end standalone Python verification script
 ├── pytest.ini                        # Pytest configuration
 ├── README.md                         # Master comprehensive technical documentation
 ├── backend/
-│   ├── tests/                        # 34 automated unit and integration tests
-│   │   ├── test_api.py               # REST API endpoints & input validation tests (9 tests)
-│   │   ├── test_asymmetric_penalty.py# Bloom difficulty convex curve & bonus tests (4 tests)
+│   ├── tests/                        # 39 automated unit and integration tests
+│   │   ├── test_api.py               # REST API endpoints & input validation tests (10 tests)
+│   │   ├── test_asymmetric_penalty.py# Bloom difficulty convex curve & bonus tests (5 tests)
 │   │   ├── test_bm25.py              # BM25Okapi, IDF math & token attribution tests (4 tests)
-│   │   ├── test_evaluation.py        # NDCG@5, MRR, Precision, Recall calculation tests (3 tests)
-│   │   ├── test_feedback.py          # Rocchio steering & feedback boost tests (3 tests)
+│   │   ├── test_evaluation.py        # NDCG@5, MRR, Precision, Recall calculation tests (5 tests)
+│   │   ├── test_feedback.py          # Rocchio steering & feedback boost tests (4 tests)
 │   │   └── test_recommender_core.py  # Edge cases, cold-start, determinism, fallbacks (11 tests)
 │   └── app/
 │       ├── __init__.py
@@ -648,13 +648,13 @@ Open **[http://localhost:3000](http://localhost:3000)** in any modern web browse
 
 ### 10.4. Running the Complete Automated Test Suite
 
-The test suite contains **34 comprehensive unit and integration tests** verifying all mathematical, retrieval, explainability, API, and edge-case guarantees:
+The test suite contains **39 comprehensive unit and integration tests** verifying all mathematical, retrieval, explainability, API, and edge-case guarantees:
 
 ```powershell
 python -m pytest
 ```
 
-Expected output:
+Example output *(snapshot from an earlier 34-test run; 5 additional tests have since been added across `test_api.py`, `test_asymmetric_penalty.py`, `test_evaluation.py`, and `test_feedback.py`)*:
 ```
 ============================= test session starts =============================
 platform win32 -- Python 3.12.4, pytest-9.1.1, pluggy-1.6.0
@@ -715,7 +715,7 @@ If you are an AI Agent tasked with transforming this repository README into a fo
 ### 11.2. For a Hackathon Submission & Evaluation Dossier
 - Highlight Problem Statement 12 (Library Resource Recommendation for VIT AI Innovate-A-Thon).
 - Showcase the **5 Key Novelties** from Section 2 in a prominent summary callout.
-- Include the exact API schema from Section 6 and the test suite proof from Section 10.4 (34 passed tests, 100% pass rate).
+- Include the exact API schema from Section 6 and the test suite proof from Section 10.4 (39 tests across 6 test modules).
 - Present the 3 failure modes with clear mitigations to score full points on the transparent limitations rubric.
 
 ### 11.3. For an Executive Presentation Pitch Deck (7-Slide Structure)
